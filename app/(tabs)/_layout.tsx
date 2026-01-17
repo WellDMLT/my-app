@@ -1,33 +1,84 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import { Home, Users, Bell, Settings, Cake } from "lucide-react-native";
+import { cssInterop, useColorScheme } from "nativewind";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+// Enable className styling for icons
+cssInterop(Home, {
+  className: { target: "style", nativeStyleToProp: { color: true } },
+});
+cssInterop(Users, {
+  className: { target: "style", nativeStyleToProp: { color: true } },
+});
+cssInterop(Bell, {
+  className: { target: "style", nativeStyleToProp: { color: true } },
+});
+cssInterop(Settings, {
+  className: { target: "style", nativeStyleToProp: { color: true } },
+});
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function TabsLayout() {
+  const { colorScheme } = useColorScheme();
+  const isDark = colorScheme === "dark";
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        animation: 'shift',
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarStyle: {
+          backgroundColor: isDark ? "#0f172a" : "#f8fafc",
+          borderTopColor: isDark ? "#334155" : "#e2e8f0",
+        },
+        tabBarActiveTintColor: isDark ? "#3b82f6" : "#3b82f6",
+        tabBarInactiveTintColor: isDark ? "#94a3b8" : "#64748b",
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Home",
+          tabBarIcon: ({ focused }) => (
+            <Home
+              className={focused ? "text-primary" : "text-muted-foreground"}
+              size={24}
+            />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="members"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Members",
+          tabBarIcon: ({ focused }) => (
+            <Users
+              className={focused ? "text-primary" : "text-muted-foreground"}
+              size={24}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="birthdays"
+        options={{
+          title: "Birthdays",
+          tabBarIcon: ({ focused }) => (
+            <Cake
+              className={focused ? "text-primary" : "text-muted-foreground"}
+              size={24}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: "Settings",
+          tabBarIcon: ({ focused }) => (
+            <Settings
+              className={focused ? "text-primary" : "text-muted-foreground"}
+              size={24}
+            />
+          ),
         }}
       />
     </Tabs>
